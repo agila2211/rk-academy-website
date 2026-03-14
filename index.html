@@ -1,0 +1,76 @@
+Rk Academy Website
+· html
+<!DOCTYPE html>
+</footer>
+
+
+<script>
+
+
+// Course select helper
+function selectCourse(course){
+document.getElementById("course").value=course
+window.location="#register"
+}
+
+
+// Registration -> Google Sheets via Apps Script
+
+
+document.getElementById("registerForm").addEventListener("submit",function(e){
+e.preventDefault()
+
+
+fetch("YOUR_GOOGLE_SCRIPT_URL",{
+method:"POST",
+body:JSON.stringify({
+name:document.getElementById("name").value,
+email:document.getElementById("email").value,
+phone:document.getElementById("phone").value,
+course:document.getElementById("course").value
+})
+})
+.then(()=>alert("Registration submitted"))
+})
+
+
+// Simple login demo
+function loginUser(){
+let email=document.getElementById("loginEmail").value
+let password=document.getElementById("loginPassword").value
+
+
+if(email && password){
+document.getElementById("loginStatus").innerText="Login successful"
+}else{
+document.getElementById("loginStatus").innerText="Invalid login"
+}
+}
+
+
+// Progress
+let progress=0
+function updateProgress(){
+progress+=20
+if(progress>100)progress=100
+document.getElementById("progressBar").style.width=progress+"%"
+}
+
+
+// Certificate
+function downloadCertificate(){
+alert("Certificate download enabled after course completion")
+}
+
+
+// Payment placeholder
+function makePayment(){
+alert("Integrate Razorpay / Stripe here")
+}
+
+
+</script>
+
+
+</body>
+</html>
